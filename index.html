@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>TechWave | Premium Experience</title>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              jakarta: ["'Plus Jakarta Sans'", "sans-serif"],
+            },
+            animation: {
+              float: "float 6s ease-in-out infinite",
+              "spin-slow": "spin 12s linear infinite",
+              "pulse-slow": "pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-20px)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .neon-text-purple {
+        text-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+      }
+      /* ensure no layout shift and perfect sticky behaviour */
+      .sticky-nav {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[#030303] text-white antialiased font-jakarta overflow-x-hidden w-full"
+  >
+    <!-- ambient animated orbs (unchanged) -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+      <div
+        class="absolute top-[-15%] left-[-10%] w-[80vw] h-[80vw] bg-purple-600/10 blur-[140px] rounded-full animate-pulse-slow"
+      ></div>
+      <div
+        class="absolute bottom-[-15%] right-[-10%] w-[70vw] h-[70vw] bg-pink-600/10 blur-[140px] rounded-full animate-pulse-slow [animation-delay:3s]"
+      ></div>
+    </div>
+
+    <!-- ========== STICKY NAVIGATION (only nav stays on scroll, hero scrolls away) ========== -->
+    <div
+      class="sticky top-0 z-50 w-full bg-black/40 backdrop-blur-xl border-b border-white/5 sticky-nav"
+    >
+      <div
+        class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between"
+      >
+        <div class="group cursor-pointer">
+          <h1
+            class="text-2xl font-800 tracking-tighter bg-gradient-to-r from-white via-purple-200 to-pink-400 bg-clip-text text-transparent"
+          >
+            TECH<span class="italic font-light opacity-70 text-purple-600"
+              >WAVE</span
+            >
+          </h1>
+        </div>
+
+        <ul
+          class="hidden md:flex items-center gap-12 text-[10px] uppercase tracking-[0.4em] font-medium text-white/40"
+        >
+          <li class="hover:text-purple-400 transition-colors cursor-pointer">
+            Episodes
+          </li>
+          <li class="hover:text-purple-400 transition-colors cursor-pointer">
+            About
+          </li>
+          <li class="hover:text-purple-400 transition-colors cursor-pointer">
+            Contact
+          </li>
+        </ul>
+
+        <button
+          class="px-6 py-2 rounded-full border border-purple-500/30 text-[11px] font-bold uppercase tracking-widest hover:bg-purple-500 hover:text-white transition-all duration-500 shadow-[0_0_20px_rgba(168,85,247,0.2)]"
+        >
+          Subscribe
+        </button>
+      </div>
+    </div>
+
+    <!-- ========== HERO SECTION (originally inside sticky header – now separate, scrolls naturally, but UI identical) ========== -->
+    <section
+      class="relative w-full bg-black/40 backdrop-blur-xl border-b border-white/5"
+    >
+      <div
+        class="relative w-full flex flex-col items-center justify-center pt-10 pb-32 px-6"
+      >
+        <!-- floating circle + animated elements (exact same as original) -->
+        <div
+          class="relative w-72 h-72 md:w-96 md:h-96 flex items-center justify-center animate-float"
+        >
+          <div
+            class="absolute inset-0 rounded-full bg-gradient-to-br from-purple-600 to-pink-600 blur-[60px] opacity-20"
+          ></div>
+          <div
+            class="absolute inset-0 border-[1px] border-dashed border-purple-500/30 rounded-full animate-spin-slow"
+          ></div>
+          <div
+            class="absolute inset-4 border-[1px] border-pink-500/20 rounded-full animate-[spin_20s_linear_infinite_reverse]"
+          ></div>
+
+          <div
+            class="relative w-32 h-32 md:w-48 md:h-48 rounded-full bg-black border border-white/10 flex items-center justify-center shadow-[0_0_80px_rgba(168,85,247,0.4)]"
+          >
+            <div
+              class="w-full h-full rounded-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-purple-500/20 via-transparent to-transparent"
+            ></div>
+            <svg
+              class="absolute w-12 h-12 text-white/80"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
+              ></path>
+            </svg>
+          </div>
+
+          <div
+            class="absolute top-0 right-0 bg-gradient-to-r from-purple-500 to-pink-500 text-[10px] font-800 px-4 py-1.5 rounded-full tracking-widest shadow-xl"
+          >
+            LIVE
+          </div>
+        </div>
+
+        <div class="text-center px-6 mt-12 z-10">
+          <h2
+            class="text-6xl md:text-[110px] font-800 tracking-[-0.05em] leading-tight mb-6 bg-gradient-to-b from-white to-white/50 bg-clip-text text-transparent"
+          >
+            The Future <br />is
+            <span class="italic text-purple-400 neon-text-purple">Wavey</span>.
+          </h2>
+          <p
+            class="text-white/40 max-w-lg mx-auto text-sm md:text-lg font-light tracking-wide mb-10"
+          >
+            A premium digital experience exploring high-end technology and
+            minimalist design.
+          </p>
+
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            <button
+              class="w-full sm:w-auto px-10 py-4 rounded-xl bg-white text-black font-800 uppercase text-[11px] tracking-[0.2em] hover:bg-purple-500 hover:text-white transition-all duration-500"
+            >
+              Start Listening
+            </button>
+            <button
+              class="w-full sm:w-auto px-10 py-4 rounded-xl glass-card text-white/70 font-800 uppercase text-[11px] tracking-[0.2em] hover:bg-white/5 transition-all"
+            >
+              Browse Episodes
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT (about + footer) -->
+    <main class="flex-1 w-full flex flex-col">
+      <!-- About section -->
+      <section
+        id="about"
+        class="relative w-full py-24 md:py-32 px-8 md:px-16 border-t border-white/5"
+      >
+        <div class="max-w-7xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8">
+              <div>
+                <h3
+                  class="text-purple-500 text-[10px] uppercase tracking-[0.5em] font-bold mb-4"
+                >
+                  Our Philosophy
+                </h3>
+                <h2
+                  class="text-4xl md:text-6xl font-800 tracking-tighter leading-tight bg-gradient-to-r from-white to-white/40 bg-clip-text text-transparent"
+                >
+                  Bridging the gap between
+                  <span class="italic text-pink-500">logic</span> and
+                  <span class="text-purple-400">creativity</span>.
+                </h2>
+              </div>
+
+              <p class="text-white/40 text-lg leading-relaxed font-light">
+                TechWave is more than a platform; it's a digital collective
+                dedicated to the art of modern engineering. We explore
+                high-fidelity solutions, minimalist aesthetics, and the evolving
+                landscape of full-stack development.
+              </p>
+
+              <div class="grid grid-cols-2 gap-4 pt-4">
+                <div
+                  class="glass-card p-6 rounded-2xl group hover:border-purple-500/30 transition-all duration-500"
+                >
+                  <div
+                    class="text-3xl font-800 mb-1 group-hover:text-purple-400 transition-colors"
+                  >
+                    99%
+                  </div>
+                  <div
+                    class="text-[10px] uppercase tracking-widest text-white/30"
+                  >
+                    Code Quality
+                  </div>
+                </div>
+                <div
+                  class="glass-card p-6 rounded-2xl group hover:border-pink-500/30 transition-all duration-500"
+                >
+                  <div
+                    class="text-3xl font-800 mb-1 group-hover:text-pink-400 transition-colors"
+                  >
+                    24/7
+                  </div>
+                  <div
+                    class="text-[10px] uppercase tracking-widest text-white/30"
+                  >
+                    Innovation
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative group">
+              <div
+                class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-3xl blur opacity-10 group-hover:opacity-20 transition duration-1000"
+              ></div>
+              <div
+                class="relative glass-card aspect-video rounded-3xl overflow-hidden flex items-center justify-center p-8"
+              >
+                <div class="space-y-4 text-center">
+                  <div
+                    class="inline-flex p-3 rounded-full bg-purple-500/10 border border-purple-500/20 mb-2"
+                  >
+                    <svg
+                      class="w-6 h-6 text-purple-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.5"
+                        d="M13 10V3L4 14h7v7l9-11h-7z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <h4 class="text-xl font-bold tracking-tight">
+                    Digital Excellence
+                  </h4>
+                  <p class="text-white/30 text-sm max-w-xs mx-auto">
+                    Crafting pixel-perfect interfaces with the darkest themes
+                    and smoothest animations.
+                  </p>
+                </div>
+                <div class="absolute inset-0 pointer-events-none opacity-20">
+                  <div
+                    class="absolute top-0 left-1/2 w-px h-full bg-gradient-to-b from-transparent via-purple-500 to-transparent"
+                  ></div>
+                  <div
+                    class="absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-pink-500 to-transparent"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Why Chose Us -->
+      <section
+        id="why-us"
+        class="relative w-full py-24 px-8 md:px-16 border-t border-white/5 bg-[#020202]"
+      >
+        <div class="max-w-7xl mx-auto">
+          <div
+            class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6"
+          >
+            <div class="max-w-2xl">
+              <h3
+                class="text-pink-500 text-[10px] uppercase tracking-[0.5em] font-bold mb-4"
+              >
+                Core Advantages
+              </h3>
+              <h2
+                class="text-5xl md:text-7xl font-800 tracking-tighter leading-none bg-gradient-to-r from-white via-white to-white/20 bg-clip-text text-transparent"
+              >
+                Why TechWave?
+              </h2>
+            </div>
+            <p
+              class="text-white/30 text-sm md:text-base max-w-xs font-light leading-relaxed"
+            >
+              We prioritize performance, security, and the "darkest"
+              high-contrast aesthetic in every line of code.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div
+              class="md:col-span-2 group relative overflow-hidden rounded-3xl glass-card p-10 transition-all duration-700 hover:border-purple-500/40"
+            >
+              <div
+                class="absolute -right-10 -top-10 w-40 h-40 bg-purple-600/10 blur-[50px] rounded-full group-hover:bg-purple-600/20 transition-all"
+              ></div>
+
+              <div class="relative z-10 space-y-6">
+                <div
+                  class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform"
+                >
+                  <svg
+                    class="w-6 h-6 text-purple-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M13 10V3L4 14h7v7l9-11h-7z"
+                    ></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-2xl font-bold mb-3 tracking-tight">
+                    Lightning Fast Architecture
+                  </h4>
+                  <p class="text-white/40 font-light leading-relaxed max-w-md">
+                    Optimized with Next.js and manual JWT strategies to ensure
+                    sub-second response times and zero-bloat performance.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="group relative overflow-hidden rounded-3xl glass-card p-10 transition-all duration-700 hover:border-pink-500/40"
+            >
+              <div class="relative z-10 flex flex-col h-full justify-between">
+                <div
+                  class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-6 h-6 text-pink-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"
+                    ></path>
+                  </svg>
+                </div>
+                <div class="mt-8">
+                  <h4 class="text-2xl font-bold mb-3 tracking-tight">
+                    Darkest UI
+                  </h4>
+                  <p class="text-white/40 text-sm font-light leading-relaxed">
+                    Premium high-contrast designs that are easy on the eyes and
+                    hard to ignore.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="group relative overflow-hidden rounded-3xl glass-card p-10 transition-all duration-700 hover:border-blue-500/40"
+            >
+              <div class="relative z-10">
+                <div
+                  class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-8"
+                >
+                  <svg
+                    class="w-6 h-6 text-blue-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                    ></path>
+                  </svg>
+                </div>
+                <h4 class="text-2xl font-bold mb-3 tracking-tight">
+                  Secure & Private
+                </h4>
+                <p class="text-white/40 text-sm font-light leading-relaxed">
+                  Data integrity and user privacy are baked into the foundation
+                  of every project we build.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="md:col-span-2 group relative overflow-hidden rounded-3xl glass-card p-10 transition-all duration-700 hover:border-white/20"
+            >
+              <div
+                class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8"
+              >
+                <div class="space-y-4">
+                  <h4 class="text-2xl font-bold tracking-tight">
+                    Full-Stack Mastery
+                  </h4>
+                  <p class="text-white/40 font-light leading-relaxed">
+                    From React frontends to robust Node.js backends, we deliver
+                    complete, end-to-end digital solutions.
+                  </p>
+                </div>
+                <div
+                  class="flex -space-x-4 opacity-50 group-hover:opacity-100 transition-opacity"
+                >
+                  <div
+                    class="w-14 h-14 rounded-full bg-purple-600 border-4 border-[#030303] flex items-center justify-center font-bold"
+                  >
+                    R
+                  </div>
+                  <div
+                    class="w-14 h-14 rounded-full bg-pink-600 border-4 border-[#030303] flex items-center justify-center font-bold"
+                  >
+                    N
+                  </div>
+                  <div
+                    class="w-14 h-14 rounded-full bg-blue-600 border-4 border-[#030303] flex items-center justify-center font-bold"
+                  >
+                    T
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        id="episodes"
+        class="relative w-full py-24 px-8 md:px-16 border-t border-white/5"
+      >
+        <div class="max-w-7xl mx-auto">
+          <div
+            class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4"
+          >
+            <div>
+              <h3
+                class="text-purple-500 text-[10px] uppercase tracking-[0.5em] font-bold mb-4"
+              >
+                Latest Broadcasts
+              </h3>
+              <h2
+                class="text-5xl font-800 tracking-tighter bg-gradient-to-r from-white to-white/30 bg-clip-text text-transparent"
+              >
+                Featured Episodes
+              </h2>
+            </div>
+            <button
+              class="text-[10px] uppercase tracking-widest text-white/40 hover:text-white transition-colors border-b border-white/10 pb-1"
+            >
+              View All Archive
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              class="group relative rounded-3xl overflow-hidden glass-card transition-all duration-500 hover:-translate-y-2"
+            >
+              <div
+                class="aspect-video w-full bg-neutral-900 relative overflow-hidden"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&q=80&w=800"
+                  alt="Mystery"
+                  class="w-full h-full object-cover opacity-50 group-hover:scale-110 group-hover:opacity-70 transition-all duration-700"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"
+                ></div>
+                <div
+                  class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                  <div
+                    class="w-16 h-16 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center"
+                  >
+                    <svg class="w-6 h-6 fill-white" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                </div>
+                <span
+                  class="absolute top-4 left-4 px-3 py-1 rounded-full bg-purple-600 text-[9px] font-bold tracking-widest"
+                  >MYSTERY</span
+                >
+              </div>
+              <div class="p-6">
+                <h4
+                  class="text-lg font-bold mb-2 group-hover:text-purple-400 transition-colors"
+                >
+                  The Silicon Valley Enigma
+                </h4>
+                <p class="text-white/40 text-xs font-light">
+                  Uncovering the lost prototypes of the 90s tech boom.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="group relative rounded-3xl overflow-hidden glass-card transition-all duration-500 hover:-translate-y-2"
+            >
+              <div
+                class="aspect-video w-full bg-neutral-900 relative overflow-hidden"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1504711432869-efd5971ee114?auto=format&fit=crop&q=80&w=800"
+                  alt="News"
+                  class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-all duration-700"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black to-transparent"
+                ></div>
+                <span
+                  class="absolute top-4 left-4 px-3 py-1 rounded-full bg-blue-600 text-[9px] font-bold tracking-widest"
+                  >NEWS</span
+                >
+              </div>
+              <div class="p-6">
+                <h4
+                  class="text-lg font-bold mb-2 group-hover:text-blue-400 transition-colors"
+                >
+                  AI Governance 2026
+                </h4>
+                <p class="text-white/40 text-xs font-light">
+                  Live updates from the Global Intelligence Summit.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="group relative rounded-3xl overflow-hidden glass-card transition-all duration-500 hover:-translate-y-2"
+            >
+              <div
+                class="aspect-video w-full bg-neutral-900 relative overflow-hidden"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&q=80&w=800"
+                  alt="Broadcast"
+                  class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-all duration-700"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black to-transparent"
+                ></div>
+                <span
+                  class="absolute top-4 left-4 px-3 py-1 rounded-full bg-red-600 text-[9px] font-bold tracking-widest"
+                  >BROADCAST</span
+                >
+              </div>
+              <div class="p-6">
+                <h4
+                  class="text-lg font-bold mb-2 group-hover:text-red-400 transition-colors"
+                >
+                  Neural Interface Leaks
+                </h4>
+                <p class="text-white/40 text-xs font-light">
+                  Inside the lab of the next human evolution.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="group relative rounded-3xl overflow-hidden glass-card transition-all duration-500 hover:-translate-y-2"
+            >
+              <div
+                class="aspect-video w-full bg-neutral-900 relative overflow-hidden"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800"
+                  class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-all duration-700"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black to-transparent"
+                ></div>
+                <span
+                  class="absolute top-4 left-4 px-3 py-1 rounded-full bg-purple-600 text-[9px] font-bold tracking-widest"
+                  >MYSTERY</span
+                >
+              </div>
+              <div class="p-6">
+                <h4 class="text-lg font-bold mb-2">Deep Web Chronicles</h4>
+                <p class="text-white/40 text-xs font-light">
+                  Tracing the origins of anonymous networks.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="group relative rounded-3xl overflow-hidden glass-card transition-all duration-500 hover:-translate-y-2"
+            >
+              <div
+                class="aspect-video w-full bg-neutral-900 relative overflow-hidden"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=800"
+                  class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-all duration-700"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black to-transparent"
+                ></div>
+                <span
+                  class="absolute top-4 left-4 px-3 py-1 rounded-full bg-blue-600 text-[9px] font-bold tracking-widest"
+                  >NEWS</span
+                >
+              </div>
+              <div class="p-6">
+                <h4 class="text-lg font-bold mb-2">The Robot Rights Debate</h4>
+                <p class="text-white/40 text-xs font-light">
+                  Legislating the future of synthetic life.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="group relative rounded-3xl overflow-hidden glass-card transition-all duration-500 hover:-translate-y-2"
+            >
+              <div
+                class="aspect-video w-full bg-neutral-900 relative overflow-hidden"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800"
+                  class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-all duration-700"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black to-transparent"
+                ></div>
+                <span
+                  class="absolute top-4 left-4 px-3 py-1 rounded-full bg-red-600 text-[9px] font-bold tracking-widest"
+                  >BROADCAST</span
+                >
+              </div>
+              <div class="p-6">
+                <h4 class="text-lg font-bold mb-2">Cybernetic Security</h4>
+                <p class="text-white/40 text-xs font-light">
+                  Protecting your digital soul from breaches.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="host"
+        class="relative w-full py-24 px-8 md:px-16 bg-[#050505]"
+      >
+        <div class="max-w-7xl mx-auto">
+          <div
+            class="glass-card rounded-[40px] overflow-hidden relative flex flex-col lg:flex-row items-center border border-white/10 shadow-[0_0_100px_rgba(168,85,247,0.15)]"
+          >
+            <div class="w-full lg:w-1/2 h-[400px] lg:h-[600px] relative">
+              <img
+                src="https://images.unsplash.com/photo-1475721027785-f74dea327912?auto=format&fit=crop&q=80&w=1000"
+                alt="Host Seminar"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#050505]/90 hidden lg:block"
+              ></div>
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent lg:hidden"
+              ></div>
+            </div>
+
+            <div class="w-full lg:w-1/2 p-10 md:p-16 space-y-8 relative z-10">
+              <div
+                class="inline-block px-4 py-1.5 rounded-full bg-white text-black text-[10px] font-800 tracking-widest uppercase"
+              >
+                Lead Moderator
+              </div>
+              <h2
+                class="text-5xl md:text-7xl font-800 tracking-tighter leading-none"
+              >
+                Meet <br /><span class="text-purple-400">Emon Hossain</span>
+              </h2>
+              <p class="text-white/40 text-lg font-light leading-relaxed">
+                Broadcasting from the heart of tech innovation. Join Emon as he
+                moderates global seminars on web architecture, high-contrast UI
+                design, and the future of full-stack engineering.
+              </p>
+
+              <div class="flex items-center gap-6 pt-4">
+                <div class="flex flex-col">
+                  <span class="text-2xl font-bold">500+</span>
+                  <span
+                    class="text-[9px] uppercase tracking-[0.3em] text-white/30"
+                    >Seminars</span
+                  >
+                </div>
+                <div class="w-px h-10 bg-white/10"></div>
+                <div class="flex flex-col">
+                  <span class="text-2xl font-bold">12M</span>
+                  <span
+                    class="text-[9px] uppercase tracking-[0.3em] text-white/30"
+                    >Viewers</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer section -->
+    <footer
+      class="relative w-full pt-20 pb-10 border-t border-white/5 bg-gradient-to-b from-transparent to-purple-900/5"
+    >
+      <div class="max-w-7xl mx-auto px-8 md:px-16">
+        <div
+          class="flex flex-col md:flex-row justify-between items-center gap-10"
+        >
+          <div class="flex flex-col items-center md:items-start gap-2">
+            <h3
+              class="text-xl font-800 tracking-tighter bg-gradient-to-r from-white to-purple-400 bg-clip-text text-transparent"
+            >
+              TECHWAVE
+            </h3>
+            <p
+              class="text-[10px] uppercase tracking-[0.3em] text-white/30 font-medium"
+            >
+              Pushing the boundaries of tech.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-6">
+            <a
+              href="#"
+              class="group relative p-3 rounded-full bg-white/5 border border-white/10 transition-all duration-500 hover:border-pink-500/50 hover:shadow-[0_0_15px_rgba(236,72,153,0.3)]"
+            >
+              <svg
+                class="w-5 h-5 text-white/60 group-hover:text-pink-400 transition-colors"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path
+                  d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                ></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a
+              href="#"
+              class="group relative p-3 rounded-full bg-white/5 border border-white/10 transition-all duration-500 hover:border-purple-500/50 hover:shadow-[0_0_15px_rgba(168,85,247,0.3)]"
+            >
+              <svg
+                class="w-5 h-5 text-white/60 group-hover:text-purple-400 transition-colors"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                ></path>
+              </svg>
+            </a>
+            <a
+              href="#"
+              class="group relative p-3 rounded-full bg-white/5 border border-white/10 transition-all duration-500 hover:border-purple-500/50 hover:shadow-[0_0_15px_rgba(168,85,247,0.3)]"
+            >
+              <svg
+                class="w-5 h-5 text-white/60 group-hover:text-purple-400 transition-colors"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+              >
+                <path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                ></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+            <a
+              href="#"
+              class="group relative p-3 rounded-full bg-white/5 border border-white/10 transition-all duration-500 hover:border-pink-500/50 hover:shadow-[0_0_15px_rgba(236,72,153,0.3)]"
+            >
+              <svg
+                class="w-5 h-5 text-white/60 group-hover:text-pink-400 transition-colors"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+              >
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                ></path>
+              </svg>
+            </a>
+          </div>
+
+          <div
+            class="flex gap-10 text-[10px] uppercase tracking-[0.2em] font-bold text-white/40"
+          >
+            <a href="#" class="hover:text-white transition-colors">Privacy</a>
+            <a href="#" class="hover:text-white transition-colors">Terms</a>
+            <a href="#" class="hover:text-white transition-colors">Contact</a>
+          </div>
+        </div>
+
+        <div
+          class="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent my-12"
+        ></div>
+
+        <div
+          class="flex flex-col md:flex-row justify-between items-center gap-6"
+        >
+          <p class="text-[10px] tracking-[0.5em] uppercase text-white/20">
+            &copy; 2026 Techwave Studio Collective
+          </p>
+
+          <button
+            onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+            class="group flex items-center gap-3 text-[9px] uppercase tracking-widest text-white/40 hover:text-purple-400 transition-all"
+          >
+            Scroll to Top
+            <span
+              class="p-2 rounded-full border border-white/10 group-hover:border-purple-500/50 transition-all"
+            >
+              <svg
+                class="w-3 h-3 group-hover:-translate-y-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M5 15l7-7 7 7"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
